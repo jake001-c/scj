@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, user-scalable=yes">
+  <title>杨凯 · 量化金融 · 移动简历</title>
+  <style>
+    /* ===== 基础重置 & 变量 (移动优先) ===== */
+    :root {
+      --primary: #2563EB;
+      --secondary: #7C3AED;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --border: #E2E8F0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --nav-height: 60px;
+      --touch: 44px;
+      --transition: 0.2s ease;
+    }
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --text: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --border: #334155;
+      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; -webkit-tap-highlight-color:transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: var(--nav-height);
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1200px; margin:0 auto; padding:0 16px; }
+
+    /* ===== 导航 (固定) ===== */
+    .navbar {
+      position: fixed; top:0; left:0; right:0; height:var(--nav-height);
+      background: rgba(255,255,255,0.85); backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 12px; z-index:1000;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    [data-theme="dark"] .navbar { background:rgba(15,23,42,0.9); }
+    .navbar .brand {
+      font-weight:700; font-size:1.1rem;
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      white-space:nowrap;
+    }
+    .navbar .nav-toggle {
+      width:var(--touch); height:var(--touch); background:transparent; border:none;
+      font-size:1.6rem; color:var(--text-secondary); cursor:pointer;
+      border-radius:8px; transition:background var(--transition);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .navbar .nav-toggle:active { background:var(--border); }
+    .navbar .nav-links {
+      display:none; flex-direction:column;
+      position:absolute; top:var(--nav-height); left:0; right:0;
+      background:var(--surface); border-bottom:1px solid var(--border);
+      padding:12px 16px; gap:4px; box-shadow:var(--shadow);
+    }
+    .navbar .nav-links.open { display:flex; }
+    .navbar .nav-links a {
+      padding:12px 16px; border-radius:8px; font-size:1rem; font-weight:500;
+      color:var(--text-secondary); transition:all var(--transition);
+      touch-action:manipulation;
+    }
+    .navbar .nav-links a:active { background:var(--primary); color:#fff; }
+    .navbar .actions {
+      display:flex; gap:4px; align-items:center;
+    }
+    .navbar .actions button {
+      background:transparent; border:none; padding:6px 10px; border-radius:40px;
+      font-size:1.2rem; color:var(--text-secondary); cursor:pointer;
+      min-width:var(--touch); min-height:var(--touch);
+      display:flex; align-items:center; justify-content:center;
+      transition:all var(--transition);
+      touch-action:manipulation;
+    }
+    .navbar .actions button:active { background:var(--border); }
+
+    /* ===== 返回顶部 ===== */
+    #backToTop {
+      position:fixed; bottom:20px; right:16px; width:48px; height:48px;
+      background:var(--primary); color:#fff; border:none; border-radius:50%;
+      font-size:1.4rem; cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,0.4);
+      transition:all var(--transition); opacity:0; visibility:hidden;
+      transform:translateY(20px) scale(0.9); z-index:999;
+      display:flex; align-items:center; justify-content:center;
+      touch-action:manipulation;
+    }
+    #backToTop.visible { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+    #backToTop:active { background:var(--secondary); transform:scale(1.05); }
+
+    /* ===== Hero ===== */
+    .hero { padding:32px 0 24px; text-align:center; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    .hero .avatar {
+      display:inline-block; width:80px; height:80px; border-radius:50%;
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
+      color:#fff; font-size:2.2rem; font-weight:600; line-height:80px;
+      margin-bottom:16px; box-shadow:0 6px 20px rgba(37,99,235,0.25);
+    }
+    .hero h1 { font-size:2rem; font-weight:700; letter-spacing:-0.5px; margin-bottom:2px; }
+    .hero .title { font-size:1rem; color:var(--text-secondary); margin-bottom:12px; }
+    .hero .bio { max-width:640px; margin:0 auto 16px; color:var(--text-secondary); font-size:0.95rem; }
+    .hero .badges {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:20px;
+    }
+    .hero .badges span {
+      background:var(--surface); border:1px solid var(--border); padding:4px 14px;
+      border-radius:40px; font-size:0.75rem; font-weight:500; color:var(--text-secondary);
+      box-shadow:0 2px 4px rgba(0,0,0,0.04); white-space:nowrap;
+      transition:all var(--transition);
+    }
+    .hero .badges span:active { transform:scale(0.95); }
+    .hero .contact-buttons {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+    }
+    .hero .contact-buttons .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      padding:10px 18px; border-radius:40px; font-weight:600; font-size:0.9rem;
+      background:var(--surface); border:1px solid var(--border); color:var(--text);
+      transition:all var(--transition); cursor:pointer; min-height:var(--touch);
+      flex:1 0 auto; max-width:200px; touch-action:manipulation;
+      box-shadow:0 2px 6px rgba(0,0,0,0.04);
+    }
+    .hero .contact-buttons .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .hero .contact-buttons .btn-primary:active { background:var(--secondary); transform:scale(0.97); }
+    .hero .contact-buttons .btn-outline:active { border-color:var(--primary); color:var(--primary); transform:scale(0.97); }
+
+    /* ===== 亮点 ===== */
+    .highlights {
+      display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:36px;
+    }
+    .highlights .card {
+      background:var(--surface); padding:16px 12px; border-radius:var(--radius);
+      border:1px solid var(--border); box-shadow:var(--shadow); text-align:center;
+      transition:all var(--transition);
+    }
+    .highlights .card:active { transform:scale(0.97); }
+    .highlights .card .number { font-size:1.6rem; font-weight:700; color:var(--primary); line-height:1.2; }
+    .highlights .card .label { font-size:0.75rem; color:var(--text-secondary); }
+
+    /* ===== 通用区块 ===== */
+    section { margin-bottom:40px; }
+    .section-title {
+      font-size:1.5rem; font-weight:700; margin-bottom:16px; letter-spacing:-0.3px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .section-title::after { content:''; flex:1; height:2px; background:linear-gradient(90deg, var(--primary), transparent); }
+
+    /* ===== Tabs ===== */
+    .tabs-container { margin-bottom:20px; }
+    .tabs-header {
+      display:flex; flex-wrap:wrap; gap:4px; border-bottom:2px solid var(--border);
+      margin-bottom:20px; padding-bottom:2px;
+    }
+    .tabs-header .tab-btn {
+      background:transparent; border:none; padding:10px 14px; font-size:0.9rem;
+      font-weight:600; color:var(--text-secondary); cursor:pointer;
+      border-radius:40px 40px 0 0; transition:all var(--transition);
+      font-family:inherit; touch-action:manipulation; min-height:var(--touch);
+      flex:1 0 auto; text-align:center;
+    }
+    .tabs-header .tab-btn:active { background:var(--border); }
+    .tabs-header .tab-btn[aria-selected="true"] {
+      color:var(--primary); background:rgba(37,99,235,0.08);
+    }
+    .tabs-header .tab-btn[aria-selected="true"]::after {
+      content:''; position:absolute; bottom:-2px; left:20%; right:20%; height:3px;
+      background:var(--primary); border-radius:4px;
+    }
+    .tab-panel { display:none; animation:fadeUp 0.2s ease; }
+    .tab-panel.active { display:block; }
+    @keyframes fadeUp { 0%{opacity:0; transform:translateY(10px);} 100%{opacity:1; transform:translateY(0);} }
+
+    /* ===== 时间线 ===== */
+    .timeline { display:flex; flex-direction:column; gap:24px; }
+    .timeline-item {
+      display:grid; grid-template-columns:1fr; gap:4px; position:relative;
+      padding-left:16px; border-left:2px solid var(--border);
+    }
+    .timeline-item::before {
+      content:''; position:absolute; left:-6px; top:6px; width:10px; height:10px;
+      border-radius:50%; background:var(--primary); border:2px solid var(--bg);
+      box-shadow:0 0 0 3px var(--primary);
+    }
+    .timeline-item .meta .company { font-size:1rem; font-weight:600; color:var(--text); }
+    .timeline-item .meta .position { font-weight:400; color:var(--text-secondary); font-size:0.9rem; }
+    .timeline-item .meta .date { display:block; font-weight:400; color:var(--text-secondary); font-size:0.8rem; margin-top:2px; }
+    .timeline-item .content ul { list-style:none; padding:0; }
+    .timeline-item .content ul li {
+      position:relative; padding-left:18px; margin-bottom:6px;
+      color:var(--text-secondary); font-size:0.9rem;
+    }
+    .timeline-item .content ul li::before { content:'▹'; position:absolute; left:0; color:var(--primary); font-weight:700; }
+    .timeline-item .content ul li strong { color:var(--text); font-weight:600; }
+
+    /* ===== 项目卡片 ===== */
+    .project-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .project-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:18px; box-shadow:var(--shadow); transition:all var(--transition);
+    }
+    .project-card:active { transform:scale(0.98); }
+    .project-card h3 { font-size:1.1rem; margin-bottom:2px; }
+    .project-card .project-meta {
+      display:flex; flex-wrap:wrap; gap:8px; font-size:0.8rem; color:var(--text-secondary);
+      margin-bottom:10px;
+    }
+    .project-card .project-meta .tag {
+      background:var(--border); padding:2px 10px; border-radius:40px;
+      font-size:0.7rem; font-weight:600; color:var(--text-secondary);
+    }
+    .project-card ul { list-style:none; padding:0; }
+    .project-card ul li {
+      padding-left:16px; position:relative; margin-bottom:4px;
+      font-size:0.85rem; color:var(--text-secondary);
+    }
+    .project-card ul li::before { content:'▪'; position:absolute; left:0; color:var(--primary); }
+    .project-card a { display:inline-block; margin-top:8px; font-weight:500; font-size:0.9rem; }
+
+    /* ===== 技能 ===== */
+    .skills-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .skills-category h4 { font-size:0.95rem; margin-bottom:8px; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:4px; }
+    .skills-category .skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .skills-category .skill-tags span {
+      background:var(--border); padding:4px 12px; border-radius:40px;
+      font-size:0.8rem; color:var(--text-secondary); transition:all var(--transition);
+      white-space:nowrap;
+    }
+    .skills-category .skill-tags span:active { background:var(--primary); color:#fff; transform:scale(0.95); }
+
+    /* ===== 教育 & 证书 ===== */
+    .edu-cert-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .edu-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:18px; box-shadow:var(--shadow);
+    }
+    .edu-card h3 { font-size:1.1rem; }
+    .edu-card .sub { color:var(--text-secondary); font-size:0.9rem; margin-bottom:2px; }
+    .edu-card .date { font-size:0.8rem; color:var(--text-secondary); margin-bottom:6px; }
+    .edu-card p { font-size:0.9rem; color:var(--text-secondary); margin-bottom:2px; }
+    .edu-card .award-item { padding:4px 0; border-bottom:1px solid var(--border); font-size:0.9rem; }
+    .edu-card .award-item:last-child { border-bottom:none; }
+
+    /* ===== 页脚 ===== */
+    .footer { text-align:center; padding:24px 0; border-top:1px solid var(--border); color:var(--text-secondary); font-size:0.8rem; margin-top:32px; }
+
+    /* ===== 打印样式 ===== */
+    @media print {
+      .navbar, #backToTop, .hero .contact-buttons .btn, .navbar .nav-toggle { display:none !important; }
+      body { padding-top:0; background:#fff; color:#000; }
+      [data-theme="dark"] { --bg:#fff; --surface:#fff; --text:#000; --text-secondary:#333; --border:#ccc; --shadow:0 2px 8px rgba(0,0,0,0.05); }
+      .hero .badges span { border-color:#999; }
+      .project-card, .edu-card, .highlights .card { border:1px solid #aaa; box-shadow:none; }
+      .timeline-item { border-left-color:#666; }
+      .section-title::after { background:#666; }
+      .tabs-header .tab-btn[aria-selected="true"]::after { background:#000; }
+      .tabs-header .tab-btn[aria-selected="true"] { color:#000; }
+      .project-card:active, .edu-card:active, .highlights .card:active { transform:none !important; }
+      .container { padding:0 8px; }
+    }
+
+    /* ===== 桌面增强 ===== */
+    @media (min-width:640px) {
+      .highlights { grid-template-columns:repeat(3,1fr); gap:16px; }
+      .project-grid { grid-template-columns:repeat(2,1fr); }
+      .skills-grid { grid-template-columns:repeat(2,1fr); }
+      .edu-cert-grid { grid-template-columns:repeat(2,1fr); }
+      .timeline-item { grid-template-columns:180px 1fr; gap:20px; }
+      .hero .contact-buttons .btn { flex:0 1 auto; max-width:none; }
+    }
+    @media (min-width:1024px) {
+      .navbar .nav-toggle { display:none; }
+      .navbar .nav-links { display:flex !important; flex-direction:row; position:static; background:transparent; border-bottom:none; padding:0; box-shadow:none; gap:4px; }
+      .navbar .nav-links a { padding:6px 16px; border-radius:40px; font-size:0.9rem; }
+      .project-grid { grid-template-columns:repeat(3,1fr); }
+      .skills-grid { grid-template-columns:repeat(4,1fr); }
+      .highlights { grid-template-columns:repeat(5,1fr); }
+      .hero .badges span:hover { border-color:var(--primary); color:var(--primary); transform:translateY(-2px); }
+      .project-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+      .highlights .card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important} html{scroll-behavior:auto} }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="主导航">
+  <div class="brand">杨凯 · 量化</div>
+  <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单" aria-expanded="false">☰</button>
+  <ul class="nav-links" id="navLinks" role="menubar">
+    <li role="none"><a href="#about" role="menuitem">关于</a></li>
+    <li role="none"><a href="#experience" role="menuitem">经历</a></li>
+    <li role="none"><a href="#projects" role="menuitem">项目</a></li>
+    <li role="none"><a href="#skills" role="menuitem">技能</a></li>
+    <li role="none"><a href="#education" role="menuitem">教育</a></li>
+  </ul>
+  <div class="actions">
+    <button id="themeToggle" aria-label="切换深色/浅色模式" title="切换主题">🌓</button>
+    <button id="printButton" aria-label="打印简历" title="打印 / PDF">🖨️</button>
+  </div>
+</nav>
+
+<button id="backToTop" aria-label="返回顶部">↑</button>
+
+<main class="container">
+  <section id="about" class="hero">
+    <div class="avatar">凯</div>
+    <h1>杨凯</h1>
+    <div class="title">复旦大学 · 量化金融硕士候选人</div>
+    <p class="bio">兼具金融与计算机跨学科背景，致力于将机器学习与量化模型赋能实际投资场景。在多因子选股、高频数据建模、信贷风控等领域拥有丰富的项目与实习经验。</p>
+    <div class="badges" id="heroBadges"></div>
+    <div class="contact-buttons">
+      <button class="btn btn-primary" id="emailBtn">📧 复制邮箱</button>
+      <a href="https://linkedin.com/in/kai-yang-quant" target="_blank" rel="noopener" class="btn btn-outline">🔗 LinkedIn</a>
+      <a href="https://github.com/kaiyang-quant" target="_blank" rel="noopener" class="btn btn-outline">🐙 GitHub</a>
+      <span class="btn btn-outline" style="cursor:default; background:var(--surface);">📍 中国 · 上海/北京</span>
+    </div>
+  </section>
+
+  <section><div class="highlights" id="highlightsContainer"></div></section>
+
+  <section id="experience">
+    <h2 class="section-title">工作与实习经历</h2>
+    <div class="tabs-container">
+      <div class="tabs-header" role="tablist" aria-label="经历分类">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-work" id="tab-work" tabindex="0">💼 工作/实习</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-campus" id="tab-campus" tabindex="-1">🎓 校园/研究</button>
+      </div>
+      <div class="tab-panel active" id="panel-work" role="tabpanel" aria-labelledby="tab-work"><div class="timeline" id="workTimeline"></div></div>
+      <div class="tab-panel" id="panel-campus" role="tabpanel" aria-labelledby="tab-campus"><div class="timeline" id="campusTimeline"></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">项目经历</h2>
+    <div class="tabs-container">
+      <div class="tabs-header" role="tablist" aria-label="项目分类">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-research" id="tab-research" tabindex="0">🔬 研究 / 个人</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-course" id="tab-course" tabindex="-1">📚 课程 / 竞赛</button>
+      </div>
+      <div class="tab-panel active" id="panel-research" role="tabpanel" aria-labelledby="tab-research"><div class="project-grid" id="researchProjects"></div></div>
+      <div class="tab-panel" id="panel-course" role="tabpanel" aria-labelledby="tab-course"><div class="project-grid" id="courseProjects"></div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">专业技能</h2>
+    <div class="skills-grid" id="skillsContainer"></div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">教育背景与证书</h2>
+    <div class="edu-cert-grid" id="eduCertContainer"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 杨凯 · 量化金融 · 简历持续更新</p>
+  <p style="font-size:0.7rem; margin-top:4px;">最后更新：2026年8月 · 移动优先设计</p>
+</footer>
+
+<script>
+  // ============================================================
+  //  数据
+  // ============================================================
+  const resume = {
+    highlights: [
+      { number:'18.6%', label:'多因子策略年化超额收益' },
+      { number:'73%', label:'数据处理自动化效率提升' },
+      { number:'5.2%', label:'淘宝直播AB实验GMV提升' },
+      { number:'61%', label:'高频回测系统速度优化' },
+      { number:'12%', label:'高价值客群精准识别' }
+    ],
+    skills: [
+      { category:'编程与工具', items:['Python (精通)','SQL (精通)','R (熟练)','Tableau (熟练)','Excel 高级建模','Git','Linux'] },
+      { category:'数据科学与机器学习', items:['PyTorch','TensorFlow','Scikit-learn','Pandas','NumPy','LightGBM','XGBoost'] },
+      { category:'金融与量化平台', items:['Wind','Bloomberg','聚宽','RiceQuant','VaR 模型','多因子选股','Barra 模型'] },
+      { category:'语言能力', items:['中文 (母语)','英语 IELTS 7.5','商务沟通无障碍','独立撰写英文研报'] }
+    ],
+    experience: {
+      work: [
+        { company:'中国国际金融股份有限公司 (CICC)', position:'研究部 – 量化研究实习生', location:'北京', date:'2025年6月 – 2026年1月 (至今)',
+          details:[
+            '独立开发并回测多因子选股模型，基于A股市场近10年全历史数据，构建涵盖估值、质量、情绪、成长四大维度的30+个精细化因子；通过IC-IR分析及分层回测，组合策略年化超额收益达<strong>18.6%</strong>，夏普比率较基准提升<strong>22%</strong>。',
+            '深度参与团队月度《量化市场观察》报告核心章节撰写（累计8期），自主设计数据清洗自动化Pipeline，将因子计算与数据处理时间从每天3小时压缩至<strong>45分钟</strong>，效率提升<strong>73%</strong>。',
+            '协助首席分析师搭建部门级量化投研一体化平台，设计因子可视化交互看板（Tableau + SQL），支持研究员实时监控因子衰减与换手率波动，覆盖全市场<strong>4000+</strong>只股票。',
+            '针对市场极端波动场景，开发基于蒙特卡洛模拟的压力测试模块，输出极端条件下策略最大回撤与VaR预警信号，获团队内部 <strong>“最佳创新工具”</strong> 推荐奖。'
+          ] },
+        { company:'波士顿咨询公司 (BCG)', position:'兼职项目助理 (PTA)', location:'上海', date:'2025年1月 – 2025年5月',
+          details:[
+            '支持某头部消费金融企业（资产规模超千亿）数字化转型项目，利用Python清洗并整合<strong>300万+</strong>活跃用户、超2000万条交易记录，构建用户分层RFM模型，精准识别高价值客群占比<strong>12%</strong>（贡献近45%利润）。',
+            '独立设计端到端客户旅程分析仪表盘（Tableau），全流程跟踪6大关键触点转化率；发现贷后催收响应率低于均值40%，协同团队优化话术与触达时段，试点催收回款率提升<strong>15.3%</strong>。',
+            '参与构建客户流失预警逻辑回归模型（样本量30万+，特征维度50+），模型AUC达<strong>0.82</strong>，输出高流失风险客户名单（Top 15%），预计减少潜在流失客户约<strong>8%</strong>。'
+          ] },
+        { company:'阿里巴巴集团', position:'商业智能部 – 数据分析实习生', location:'杭州', date:'2024年7月 – 2024年12月',
+          details:[
+            '全面负责淘宝直播核心业务线流量分析，从零搭建日活/时活监控看板，定义DAU、观看时长等10+核心指标；发现推荐页转化率较搜索入口低<strong>27%</strong>，推动产品策略调整，AB实验期间GMV提升<strong>5.2%</strong>，日均增量超800万元。',
+            '应对“双11”大促峰值流量冲击（QPS达日常10倍以上），实时进行流量异动归因，2小时内输出3份分析简报辅助运维扩容决策，成功保障大促全程 <strong>0宕机</strong>。',
+            '协同算法部门评估用户兴趣标签召回策略，设计严谨A/B测试框架，验证新标签体系下CTR提升<strong>3.8%</strong>（p<0.01），撰写标准化评估模板沉淀为团队通用流程。'
+          ] },
+        { company:'华泰证券', position:'金融科技部 – 量化策略开发实习生', location:'南京', date:'2023年7月 – 2023年9月',
+          details:[
+            '参与高频行情数据处理模块重构，优化Tick级逐笔数据存储结构（迁移至Parquet），使策略回测加载速度从单次18分钟缩短至<strong>7分钟</strong>，效率提升<strong>61%</strong>。',
+            '辅助开发基于Order Book imbalance的短线日内因子，在沪深300股指期货主力合约回测（2022-2023年），策略年化收益达<strong>9.7%</strong>，最大回撤<strong>5.2%</strong>，夏普比率1.4。',
+            '独立编写策略回测自动化日报系统，每日9:00前自动拉取行情、生成绩效归因图表并邮件推送至5位研究员，系统累计稳定运行 <strong>200+</strong> 交易日。'
+          ] }
+      ],
+      campus: [
+        { company:'复旦大学量化投资俱乐部', position:'研究组组长', location:'上海', date:'2024年9月 – 至今',
+          details:[
+            '组织每周因子挖掘研讨会，覆盖成员<strong>30+</strong>人，带领团队复现并改进经典多因子模型，形成内部研究备忘录10余篇。',
+            '主导俱乐部量化策略擂台赛，设计回测框架与评价标准，吸引全校<strong>20+</strong>支队伍参赛，推动校内量化投研氛围建设。'
+          ] },
+        { company:'南京大学', position:'毕业设计（优秀论文提名）', location:'江苏南京', date:'2023年9月 – 2024年6月',
+          details:[
+            '毕业设计《基于图神经网络的企业信用风险传导建模》，融合图注意力网络（GAT）与时序卷积网络（TCN），构建企业间风险传导预测模型，获院级<strong>优秀论文提名</strong>。',
+            '主修经济学（GPA 3.7/4.0，专业前12%），辅修计算机科学与技术（GPA 3.6/4.0），连续三年获 <strong>人民奖学金二等奖</strong>。'
+          ] }
+      ]
+    },
+    projects: {
+      research: [
+        { name:'基于图注意力网络的行业轮动策略研究', date:'2025年10月 – 2026年2月 (进行中)', tags:['GAT','PyTorch','行业轮动','量化策略'],
+          details:[
+            '构建行业间投入产出关联图谱（28个申万一级行业），使用图注意力网络（GAT）同步学习时序特征与关联结构，端到端输出行业相对强弱信号。',
+            '回测区间2016–2025，策略年化收益率达 <strong>22.3%</strong>，较申万等权基准超额收益 <strong>14.1%</strong>，夏普比率1.7，最大回撤低于沪深300约8个百分点。',
+            '完整代码及实验报告开源至GitHub，累计获 <strong>120+ star</strong>，收到2家私募量化团队主动联系探讨实盘落地。'
+          ],
+          link:'https://github.com/kaiyang-quant/industry-rotation-gat' }
+      ],
+      course: [
+        { name:'“智贷风控” – 小微企业信贷违约预测系统', date:'2024年2月 – 2024年6月', tags:['LightGBM','Flask','风控模型','团队负责人'],
+          details:[
+            '基于某城商行脱敏数据（5万+样本，200+维度），带队4人设计端到端信贷审批辅助工具：特征工程、LightGBM建模、阈值最优切分，模型AUC达 <strong>0.89</strong>，误拒率较原规则降低 <strong>17%</strong>。',
+            '开发Web交互Demo（Flask + Bootstrap），输入企业信息实时输出违约概率与风险等级，获院级<strong>课程设计一等奖</strong>（全院仅3名）。'
+          ] },
+        { name:'新消费品牌社交媒体声量分析', date:'2023年10月 – 2023年12月', tags:['BERT','LDA','Tableau','Kaggle 前8%'],
+          details:[
+            '爬取小红书/微博5家头部品牌近6个月共12万条帖子，使用BERT进行细粒度情感分类，构建周度品牌健康度指数及趋势曲线。',
+            '通过LDA主题模型提取消费者核心关注热点（成分安全、包装颜值等），输出竞品对比雷达图，报告被合作MCN机构采纳用于选品策略调整。',
+            '项目获竞赛 <strong>“最佳商业洞察奖”</strong>，技术博客阅读量超 <strong>3万</strong>。'
+          ] }
+      ]
+    },
+    education: [
+      { school:'复旦大学', location:'上海', degree:'金融学硕士（量化金融方向）', date:'2024年9月 – 2026年6月 (预期)',
+        details:[
+          'GPA：3.8/4.0，核心课程：高级计量经济学 (A)、金融工程 (A)、随机过程 (A-)、机器学习与金融应用 (A)',
+          '研究重点：基于LSTM与Transformer融合架构的资产价格预测模型，获院级科研创新基金资助（2万元），相关论文在投。',
+          '担任金融学院量化投资俱乐部研究组组长，组织每周因子挖掘研讨会，覆盖成员30+人。'
+        ] },
+      { school:'南京大学', location:'江苏南京', degree:'经济学学士（主修），计算机科学与技术（辅修）', date:'2020年9月 – 2024年6月',
+        details:[
+          '主修GPA：3.7/4.0（专业前12%），辅修GPA：3.6/4.0',
+          '毕业设计：《基于图神经网络的企业信用风险传导建模》，获院级优秀论文提名。',
+          '荣誉：南京大学优秀学生干部（2023）、连续三年人民奖学金二等奖。'
+        ] }
+    ],
+    awards: [
+      '全国大学生数学建模竞赛 – 国家一等奖（2023，获奖比例<1.5%），模型被南京禄口机场参考采纳。',
+      'CFA 一级 – 一次性通过（2024.11，全球TOP 10%），备考二级（2027.06）。',
+      'FRM 一级 – 一次性通过（2025.05，4个科目均取得1st Quartile）。',
+      '复旦大学优秀学生奖学金 – 二等奖（2024-2025，年级前15%）。',
+      '阿里云天池大数据竞赛 – 入围决赛（Top 10%，2023），电商用户复购预测。',
+      'IELTS 7.5 (L8.0 R8.5 W6.5 S6.5) · CET-6 618分。'
+    ]
+  };
+
+  // ============================================================
+  //  渲染函数
+  // ============================================================
+  function renderHeroBadges() {
+    const container = document.getElementById('heroBadges');
+    const skills = resume.skills.flatMap(c => c.items.slice(0,3));
+    const unique = [...new Set(skills)].slice(0,8);
+    container.innerHTML = unique.map(s => `<span>${s}</span>`).join('');
+  }
+  function renderHighlights() {
+    const container = document.getElementById('highlightsContainer');
+    container.innerHTML = resume.highlights.map(h =>
+      `<div class="card"><div class="number">${h.number}</div><div class="label">${h.label}</div></div>`
+    ).join('');
+  }
+  function renderTimeline(items, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = items.map(item =>
+      `<div class="timeline-item">
+        <div class="meta"><div class="company">${item.company}</div><div class="position">${item.position}</div><span class="date">${item.date} · ${item.location}</span></div>
+        <div class="content"><ul>${item.details.map(d => `<li>${d}</li>`).join('')}</ul></div>
+      </div>`
+    ).join('');
+  }
+  function renderProjects(items, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = items.map(p =>
+      `<div class="project-card">
+        <h3>${p.name}</h3>
+        <div class="project-meta"><span>${p.date}</span>${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul>
+        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">🔗 查看代码 →</a>` : ''}
+      </div>`
+    ).join('');
+  }
+  function renderSkills() {
+    const container = document.getElementById('skillsContainer');
+    container.innerHTML = resume.skills.map(c =>
+      `<div class="skills-category"><h4>${c.category}</h4><div class="skill-tags">${c.items.map(i => `<span>${i}</span>`).join('')}</div></div>`
+    ).join('');
+  }
+  function renderEduCert() {
+    const container = document.getElementById('eduCertContainer');
+    const eduHTML = resume.education.map(e =>
+      `<div class="edu-card"><h3>${e.school}</h3><div class="sub">${e.degree}</div><div class="date">${e.date} · ${e.location}</div>${e.details.map(d => `<p>• ${d}</p>`).join('')}</div>`
+    ).join('');
+    const awardHTML = `<div class="edu-card"><h3>🏅 获奖与证书</h3>${resume.awards.map(a => `<div class="award-item">• ${a}</div>`).join('')}</div>`;
+    container.innerHTML = eduHTML + awardHTML;
+  }
+
+  // ============================================================
+  //  Tabs 交互
+  // ============================================================
+  function initTabs() {
+    document.querySelectorAll('.tabs-container').forEach(container => {
+      const btns = container.querySelectorAll('.tab-btn');
+      const panels = container.querySelectorAll('.tab-panel');
+      function activate(index) {
+        btns.forEach((b,i) => { b.setAttribute('aria-selected', i===index); b.tabIndex = i===index?0:-1; });
+        panels.forEach((p,i) => p.classList.toggle('active', i===index));
+      }
+      btns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activate(idx));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const total = btns.length;
+            const next = e.key === 'ArrowRight' ? (idx+1)%total : (idx-1+total)%total;
+            activate(next);
+            btns[next].focus();
+          }
+        });
+      });
+      if (btns.length) activate(0);
+    });
+  }
+
+  // ============================================================
+  //  导航折叠 (移动)
+  // ============================================================
+  function initNavToggle() {
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true' ? false : true;
+      toggle.setAttribute('aria-expanded', expanded);
+      links.classList.toggle('open');
+    });
+    links.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // ============================================================
+  //  主题切换
+  // ============================================================
+  function initTheme() {
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved || (prefersDark ? 'dark' : 'light');
+    html.setAttribute('data-theme', theme);
+    toggle.textContent = theme === 'dark' ? '☀️' : '🌓';
+    toggle.addEventListener('click', () => {
+      const cur = html.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      toggle.textContent = next === 'dark' ? '☀️' : '🌓';
+    });
+  }
+
+  // ============================================================
+  //  打印、返回顶部、邮箱
+  // ============================================================
+  function initPrint() { document.getElementById('printButton').addEventListener('click', () => window.print()); }
+  function initBackToTop() {
+    const btn = document.getElementById('backToTop');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          btn.classList.toggle('visible', window.scrollY > 400);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+    btn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+  }
+  function initEmail() {
+    const btn = document.getElementById('emailBtn');
+    const user = 'kai.yang', domain = 'fudan.edu.cn';
+    btn.addEventListener('click', () => {
+      const email = user + '@' + domain;
+      navigator.clipboard.writeText(email).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已复制!';
+        setTimeout(() => btn.textContent = orig, 2000);
+      }).catch(() => window.location.href = 'mailto:' + email);
+    });
+  }
+
+  // ============================================================
+  //  初始化
+  // ============================================================
+  document.addEventListener('DOMContentLoaded', () => {
+    renderHeroBadges();
+    renderHighlights();
+    renderTimeline(resume.experience.work, 'workTimeline');
+    renderTimeline(resume.experience.campus, 'campusTimeline');
+    renderProjects(resume.projects.research, 'researchProjects');
+    renderProjects(resume.projects.course, 'courseProjects');
+    renderSkills();
+    renderEduCert();
+    initTabs();
+    initNavToggle();
+    initTheme();
+    initPrint();
+    initBackToTop();
+    initEmail();
+  });
+</script>
+</body>
+</html>
